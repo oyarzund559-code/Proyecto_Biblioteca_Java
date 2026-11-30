@@ -46,7 +46,7 @@ public class InformacionVista extends BaseFrame{
         }
         pestañas.addTab("Clientes", crearTablaScroll(modeloClientes));
         
-        String[] colPrestamos = {"Rut Cliente", "Cliente", "ID Producto", "Producto"};
+        String[] colPrestamos = {"Rut Cliente", "Cliente", "ID Producto", "Producto", "Estado"};
         DefaultTableModel modeloPrestamos = crearModelo(colPrestamos);
         for (Prestamo p : gestion.getListaPrestamos()){
                 modeloPrestamos.addRow(new Object[]{
