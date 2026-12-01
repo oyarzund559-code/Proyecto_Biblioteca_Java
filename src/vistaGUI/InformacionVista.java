@@ -148,6 +148,11 @@ public class InformacionVista extends BaseFrame{
         modeloProductos.setRowCount(0);
         for (Producto p : gestion.getListaProductos()) {
             String estado = p.isPrestado() ? "Prestado" : "Disponible";
+            String infoDias = "";
+            if (p.isPrestado()) {
+                Prestamo activo = gestion.buscarPrestamoActivo(p.getId());
+                infoDias = (activo != null) ? activo.resumenDias() : "Plazo: " + p.calcularDiasPrestado() + " días";
+            } 
             modeloProductos.addRow(new Object[]{
                 p.getId(),
                 p.getTitulo(),

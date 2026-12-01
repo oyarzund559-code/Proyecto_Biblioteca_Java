@@ -44,8 +44,8 @@ public class InicioVista extends BaseFrame {
         panelIzquierdo.setBorder(BorderFactory.createEmptyBorder(15, 12, 15, 12));
         
         JLabel lblMenu = new JLabel("Menu Principal");
-        lblMenu.setFont(ColoresGui.fuenteSubtitulo);
-        lblMenu.setForeground(Color.WHITE);
+        lblMenu.setFont(ColoresGui.fuenteTitulo);
+        lblMenu.setForeground(ColoresGui.colorTexto);
         panelIzquierdo.add(lblMenu);
         
         JButton btnInicio = crearBoton("Inicio");
