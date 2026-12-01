@@ -6,6 +6,14 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import modelo.*;
+import com.lowagie.text.Document;
+import com.lowagie.text.Font;
+import com.lowagie.text.PageSize;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfTable;
+import com.lowagie.text.pdf.PdfWriter;
+import java.io.FileOutputStream;
 
 public class InformacionVista extends BaseFrame{
         private DefaultTableModel modeloProductos;
@@ -67,6 +75,7 @@ public class InformacionVista extends BaseFrame{
         JButton btnActualizar = crearBoton("Actualizar");
         JButton btnVolver = crearBoton("Volver");
         JButton btnEliminar = crearBoton("Eliminar una fila");
+        JButton btnExportarPDF = crearBoton("Exportar a PDF");
         
         btnActualizar.addActionListener(e -> mostrar());
         
@@ -77,7 +86,10 @@ public class InformacionVista extends BaseFrame{
         
         btnEliminar.addActionListener(e -> eliminarProducto());
         
+        btnExportarPDF.addActionListener(e -> exportarPDF());
+        
         panelSur.add(btnEliminar);
+        panelSur.add(btnExportarPDF);
         panelSur.add(btnActualizar);
         panelSur.add(btnVolver);
         add(panelSur, BorderLayout.SOUTH);
@@ -188,6 +200,68 @@ public class InformacionVista extends BaseFrame{
                     "No eliminado",
                     JOptionPane.WARNING_MESSAGE
             );
+        }
+    }
+    
+    private void exportarPDF(){
+        String nombreArchivo = "Reporte_Biblioteca.pdf";
+        Document documento = new Document(PageSize.A4);
+        
+        try{
+            PdfWriter.getInstance(documento, new FileOutputStream(nombreArchivo));
+            documento.open();
+            
+            Font fuenteTituloPDF = new Font(Font.HELVETICA, 16, Font.BOLD);
+            Font fuentePDF = new Font(Font.HELVETICA, 12, Font.BOLD);
+            
+            documento.add(new Paragraph("Reprote General de Biblioteca", fuenteTituloPDF));
+            documento.add(new Paragraph(" "));
+            
+            documento.add(new Paragraph("Productos registrados", fuentePDF));
+            documento.add(new Paragraph(" "));
+            
+            PdfPTable tablaProd = new PdfPTable(4);
+            tablaProd.setWidthPercentage(100);
+            tablaProd.addCell("Rut Cliente");
+            tablaProd.addCell("Cliente");
+            tablaProd.addCell("Producto");
+            tablaProd.addCell("Estado");
+            
+            for(Producto p : gestion.getListaProductos()){
+                tablaProd.addCell(p.getId());
+                tablaProd.addCell(p.getTitulo());
+                tablaProd.addCell(String.valueOf(p.getTipo()));
+                tablaProd.addCell(p.isPrestado() ? "Prestado" : "Disponible");   
+            }
+            
+            documento.add(tablaProd);
+            documento.add(new Paragraph(" "));
+            
+            documento.add(new Paragraph("Préstamos registrados", fuentePDF));
+            documento.add(new Paragraph(" "));
+            
+            PdfPTable tablaPres = new PdfPTable(4);
+            tablaPres.setWidthPercentage(100);
+            tablaPres.addCell("RUT Cliente");
+            tablaPres.addCell("Cliente");
+            tablaPres.addCell("Producto");
+            tablaPres.addCell("Estado");
+
+            for (Prestamo pr : gestion.getListaPrestamos()) {
+                tablaPres.addCell(pr.getCliente().getRut());
+                tablaPres.addCell(pr.getCliente().getNombre());
+                tablaPres.addCell(pr.getProducto().getTitulo());
+                tablaPres.addCell(String.valueOf(pr.getEstado()));
+            }
+            documento.add(tablaPres);
+            
+            documento.close();
+            
+           JOptionPane.showMessageDialog(
+                   this, "PDF generado de manera correcta: " + nombreArchivo, "Exportacion exitosa", JOptionPane.INFORMATION_MESSAGE);
+        } catch(Exception ex){
+            JOptionPane.showMessageDialog(
+                    this, "No se pudo generar el PDF: " + ex.getMessage(), "Error al exportar", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

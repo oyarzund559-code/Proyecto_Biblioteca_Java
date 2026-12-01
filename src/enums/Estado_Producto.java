@@ -7,4 +7,5 @@ public enum Estado_Producto implements Serializable {
     Activo,
     Devuelto,
     Atrasado,
+    Prestado,
 }

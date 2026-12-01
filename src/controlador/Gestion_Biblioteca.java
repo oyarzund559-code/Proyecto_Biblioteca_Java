@@ -213,6 +213,25 @@ public class Gestion_Biblioteca {
         } return false;
     }
     
+    public Prestamo buscarPrestamoActivo(String idProducto){
+        for(Prestamo pr : listaPrestamos){
+            if(pr.getEstado() == Estado_Producto.Prestado && pr.getProducto() != null && pr.getProducto().getId().equalsIgnoreCase(idProducto)){
+                return pr;
+            }
+        }
+        return null;
+    }
+    
+    public long contarPrestamosAtrasados(){
+        long atrasados = 0;
+        for(Prestamo pr : listaPrestamos){
+            if(pr.estaAtrasado()){
+                atrasados++;
+            }
+        }
+        return atrasados;
+    }
+    
    //Requisito: Percistencia
     public void guardar(){
         try{
