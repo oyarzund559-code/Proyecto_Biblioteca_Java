@@ -6,11 +6,12 @@ import javax.swing.*;
 import java.awt.*;
 import excepciones.LimitePrestamosExcedidoException;
 import excepciones.ProductoNoDisponibleException;
+import modelo.Cliente;
 
 public class PrestamoVista extends BaseFrame {
 
     public PrestamoVista(Gestion_Biblioteca gestion) {
-        super("Prestamos y Devoluciones", gestion);
+        super("Prestamos, Devoluciones y Registro de Clientes", gestion);
     }
     
     @Override
@@ -65,8 +66,11 @@ public class PrestamoVista extends BaseFrame {
         JPanel panelSur = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         panelSur.setBackground(ColoresGui.colorFondo);
         
+        JButton btnCliente = crearBoton("Registrar un nuevo Cliente");
         JButton btnEjecutar = crearBoton("Confirmar");
         JButton btnVolver = crearBoton("Volver");
+        
+        btnCliente.addActionListener(e -> registarCliente());
         
         btnEjecutar.addActionListener(e -> {
             String rut = txtRut.getText().trim();
@@ -111,6 +115,7 @@ public class PrestamoVista extends BaseFrame {
             new InicioVista(gestion).mostrar();
         });
         
+        panelSur.add(btnCliente);
         panelSur.add(btnEjecutar);
         panelSur.add(btnVolver);
         add(panelSur, BorderLayout.SOUTH);
@@ -138,4 +143,35 @@ public class PrestamoVista extends BaseFrame {
         return lbl;
     }
     
+    private void registarCliente(){
+        JTextField txtNombre = new JTextField(18);
+            JTextField txtRutC = new JTextField(18);
+            
+            JPanel panelFor = new JPanel(new GridLayout(2, 2, 8, 8));
+            panelFor.add(new JLabel("Nombre:"));
+            panelFor.add(txtNombre);
+            panelFor.add(new JLabel("Rut:"));
+            panelFor.add(txtRutC);
+            
+            int opcion = JOptionPane.showConfirmDialog(this, panelFor, "Registrar Nuevo Cliente", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+            
+            if(opcion != JOptionPane.OK_OPTION){
+                return;
+            }
+            
+            String nombre = txtNombre.getText().trim();
+            String rut = txtRutC.getText().trim();
+            
+            if(nombre.isEmpty() || rut.isEmpty()){
+                JOptionPane.showMessageDialog(this, "Es necesario el completar el nombre y el RUT", "Datos incompletos", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            try{
+                gestion.agregarCliente(new Cliente(nombre, rut));
+                JOptionPane.showMessageDialog(this, "Cliente registrado", "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
+            } catch(Exception ex){
+                JOptionPane.showMessageDialog(this, "No se pudo registrar el cliente: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
 }
