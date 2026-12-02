@@ -215,7 +215,7 @@ public class Gestion_Biblioteca {
     
     public Prestamo buscarPrestamoActivo(String idProducto){
         for(Prestamo pr : listaPrestamos){
-            if(pr.getEstado() == Estado_Producto.Prestado && pr.getProducto() != null && pr.getProducto().getId().equalsIgnoreCase(idProducto)){
+            if(pr.getEstado() == Estado_Producto.Activo && pr.getProducto() != null && pr.getProducto().getId().equalsIgnoreCase(idProducto)){
                 return pr;
             }
         }

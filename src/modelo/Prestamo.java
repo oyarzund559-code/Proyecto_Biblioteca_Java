@@ -74,7 +74,7 @@ public class Prestamo implements Consultable, Sis_Prestamo, Serializable{
     }
     
     public boolean estaAtrasado(){
-        return estado == Estado_Producto.Prestado && getDiasRestantes() < 0;
+        return estado == Estado_Producto.Activo && getDiasRestantes() < 0;
     }
     
     public String resumenDias(){
@@ -82,14 +82,14 @@ public class Prestamo implements Consultable, Sis_Prestamo, Serializable{
         long limite = (producto != null) ? producto.calcularDiasPrestado() : 0;
         long restantes = limite - trascurridos;
         
-        if(estado != Estado_Producto.Prestado){
-            return "Se devolvio trascurrido " + trascurridos + " dias";
+        if(estado != Estado_Producto.Activo){
+            return "Se devolvio pasado " + trascurridos + " dias";
         }
         
         if(restantes < 0){
             return "Han trascurrido " + trascurridos + " dias (Atrasado por" + Math.abs(restantes) + " dias)";
         }
-        return trascurridos + "dias (quedan " + restantes + " dias)";
+        return "Pasaron " + trascurridos + ", quedan " + restantes + " dias)";
     }
     
     @Override

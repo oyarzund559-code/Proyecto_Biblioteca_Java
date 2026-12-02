@@ -125,6 +125,9 @@ public class InicioVista extends BaseFrame {
             String infoDias = "";
             if(p.isPrestado()){
                 Prestamo pr = gestion.buscarPrestamoActivo(p.getId());
+                if(pr != null){
+                    infoDias = pr.resumenDias();
+                }
             }else{
                 infoDias = "Plazo " + p.calcularDiasPrestado() + " dias";
             }
